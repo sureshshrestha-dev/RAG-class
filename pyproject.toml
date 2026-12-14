@@ -13,6 +13,7 @@ dependencies = [
     "llama-index-llms-groq>=0.7.0",
     "llama-index-llms-openai>=0.9.1",
     "llama-index-vector-stores-qdrant>=0.11.0",
+    "minio>=7.2.20",
     "pymongo>=4.20.2",
     "pymupdf>=2.2",
     "python-dotenv>=1.2.4",

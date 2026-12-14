@@ -56,3 +56,17 @@ uv add "fastapi[standard]" llama-index llama-index-llms-google-genai llama-index
 - `pymupdf` — PDF parsing and manipulation
 - `pymonogo` - For  MongoDB 
 - `ipykernel` - To run juypter notebook
+
+
+
+# minio docker
+```bash
+docker run -d \
+  --name minio \
+  -p 9002:9000 \
+  -p 9003:9001 \
+  -e MINIO_ROOT_USER=minioadmin \
+  -e MINIO_ROOT_PASSWORD=minioadmin \
+  -v minio_data:/data \
+  pgsty/minio:latest server /data --console-address ":9001"
+```
