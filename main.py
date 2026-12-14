@@ -6,6 +6,7 @@ from dotenv import load_dotenv
 import os
 
 from src.core.db import db
+from src.routers.agent import router as agent_router
 from src.routers.minio import router as minio_router
 from src.routers.qdrant import router as qdrant_router
 
@@ -22,6 +23,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(lifespan=lifespan)
 app.include_router(qdrant_router)
 app.include_router(minio_router)
+app.include_router(agent_router)
 
 
 @app.get("/")
