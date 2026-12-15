@@ -7,6 +7,7 @@ import os
 
 from src.core.db import db
 from src.routers.agent import router as agent_router
+from src.routers.langgraph import router as langgraph_router
 from src.routers.minio import router as minio_router
 from src.routers.qdrant import router as qdrant_router
 
@@ -24,6 +25,7 @@ app = FastAPI(lifespan=lifespan)
 app.include_router(qdrant_router)
 app.include_router(minio_router)
 app.include_router(agent_router)
+app.include_router(langgraph_router)
 
 
 @app.get("/")
