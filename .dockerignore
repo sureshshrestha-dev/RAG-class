@@ -1,0 +1,14 @@
+.git
+.venv
+__pycache__
+*.pyc
+.env
+.env.*
+!.env.example
+qdrant_storage
+images
+src/notebook
+src/test
+.kilo
+todo
+test.py

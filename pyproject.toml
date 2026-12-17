@@ -23,5 +23,6 @@ dependencies = [
     "pymupdf>=2.2",
     "python-dotenv>=1.2.4",
     "qdrant-client>=1.20.1",
+    "ragas>=0.4.4",
     "sympy>=1.14.0",
 ]

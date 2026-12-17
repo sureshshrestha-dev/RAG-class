@@ -1,6 +1,8 @@
 import os
-from pymongo import AsyncMongoClient
+
 from dotenv import load_dotenv
+from pymongo import AsyncMongoClient
+from pymongo.errors import PyMongoError
 
 load_dotenv()
 
@@ -17,8 +19,13 @@ class Database:
             return
         self.client = AsyncMongoClient(MONGO_URL)
         self.db = self.client[db_name]
-        await self.client.admin.command("ping")
-        print("✅ Connected to MongoDB")
+        try:
+            await self.client.admin.command("ping")
+            await self.db.list_collection_names()
+            print("✅ Connected to MongoDB")
+        except PyMongoError:
+            self.db = None
+            print("⚠️ MongoDB unavailable or unauthenticated; using in-memory fallback.")
 
     async def disconnect(self):
         if self.client is not None:
@@ -34,4 +41,3 @@ class Database:
 
 
 db = Database()
-

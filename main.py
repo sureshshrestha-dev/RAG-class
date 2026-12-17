@@ -1,15 +1,18 @@
 from contextlib import asynccontextmanager
-
-from fastapi import FastAPI, status
-from fastapi.responses import JSONResponse
-from dotenv import load_dotenv
 import os
+
+from dotenv import load_dotenv
+from fastapi import Depends, FastAPI, status
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 from src.core.db import db
 from src.routers.agent import router as agent_router
 from src.routers.langgraph import router as langgraph_router
 from src.routers.minio import router as minio_router
+from src.routers.product_rag import router as product_rag_router
 from src.routers.qdrant import router as qdrant_router
+from src.utils.auth import get_current_user, require_human_agent
 
 load_dotenv()
 
@@ -22,15 +25,31 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(lifespan=lifespan)
-app.include_router(qdrant_router)
-app.include_router(minio_router)
-app.include_router(agent_router)
-app.include_router(langgraph_router)
+
+allowed_origins = [
+    origin.strip()
+    for origin in os.getenv("CORS_ORIGINS", "http://localhost:3000,http://localhost:8000").split(",")
+    if origin.strip()
+]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=allowed_origins,
+    allow_credentials=True,
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
+    allow_headers=["Authorization", "Content-Type"],
+)
+
+app.include_router(qdrant_router, dependencies=[Depends(require_human_agent)])
+app.include_router(minio_router, dependencies=[Depends(require_human_agent)])
+app.include_router(agent_router, dependencies=[Depends(get_current_user)])
+app.include_router(langgraph_router, dependencies=[Depends(get_current_user)])
+app.include_router(product_rag_router)
 
 
 @app.get("/")
 def read_root():
     return {"message": "Welcome to RAG Class!"}
+
 
 @app.get("/health", tags=["health"])
 async def health_check():
@@ -42,6 +61,7 @@ async def health_check():
             content={"status": "DB connection down"},
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
         )
+
 
 if __name__ == "__main__":
     import uvicorn

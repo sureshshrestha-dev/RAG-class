@@ -1,0 +1,18 @@
+Product AI arg system:
+
+// 3 agent
+
+1: supervisor agent: analyze the chat history and user inent and handover the task to the other speclized agent.
+2: search agent: search qdrant vector db for relevant information and return it to .
+3: Ticket agent: create ticket in service so that human and get in touch with user like for booking, refund..etc.
+
+add 2 tool in search agent: search tool (qdrant vector db) and information not found too. so that when agent dont find answer we call this tool and retply bank message""a rather than reply fake data .which halep human later continue the conversation
+.
+in ticket agent : add there 2 tikcer make booking, ticket for cancellation/refund .
+
+for tools collect user conatct number to create tools. and generate description about issues.
+
+use both keyword and semantic / sparse or dense search with proper qdrant data indexing and metadata filtering.
+
+you can generate own data to use. use groq for llm and gemini for embedding.
+
